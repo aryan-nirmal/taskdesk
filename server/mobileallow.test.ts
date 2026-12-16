@@ -645,3 +645,10 @@ test('chat details are read-only, schedule editing excludes gates, and only a ta
   assert.equal(ok('POST', '/api/folders/sub'), false);
   assert.equal(ok('GET', '/api/folders/sub/extra'), false);
 });
+
+test('Settings › Keybindings on the phone reads and changes the person’s shortcuts', () => {
+  assert.equal(ok('GET', '/api/keybindings'), true);
+  assert.equal(ok('POST', '/api/keybindings'), true);
+  assert.equal(ok('DELETE', '/api/keybindings'), false);
+  assert.equal(ok('GET', '/api/keybindings/extra'), false);
+});

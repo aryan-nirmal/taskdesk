@@ -588,6 +588,8 @@ export function allowed(method: string, parts: string[]): boolean {
   if (parts[1] === 'settings' && parts.length === 3 && parts[2] === 'favorites') return method === 'GET' || method === 'POST';
   // Settings › Notifications › Sound (routes/sounds.ts): list, add, fetch and remove shared notification sounds.
   if (parts[1] === 'sounds') return (parts.length === 2 && (method === 'GET' || method === 'POST')) || (parts.length === 3 && (method === 'GET' || method === 'DELETE'));
+  // Settings › Keybindings (routes/settings.ts): read and change the person's own shortcuts across every device.
+  if (parts[1] === 'keybindings' && parts.length === 2) return method === 'GET' || method === 'POST';
   // clipboard_set (clipboard.ts): the phone takes the newest clip while it is open, or the one a notification's Copy names.
   if (parts[1] === 'clipboard') return (parts.length === 2 && method === 'GET') || (parts.length === 3 && method === 'GET') || (parts.length === 4 && parts[3] === 'copied' && method === 'POST');
   if (parts[1] === 'settings' && parts.length === 3 && parts[2] === 'clipboard') return method === 'POST';

@@ -1043,3 +1043,23 @@ val ChatEvent.canDismissOffer: Boolean
     get() = offer == true && options.orEmpty().size >= 2 && commands.isNullOrEmpty()
 
 @Serializable data class BotTemplate(val id: String, val name: String, val job: String, val tagline: String, val area: String)
+
+/** GET / POST /api/keybindings (server/routes/settings.ts): the person's shortcuts across every device. */
+@Serializable
+data class KeybindingAction(
+    val id: String = "",
+    val group: String = "",
+    val label: String = "",
+    val note: String? = null,
+    val default: List<String> = emptyList(),
+    val keys: List<String> = emptyList(),
+    val changed: Boolean = false,
+    val fixed: String? = null,
+    val clashes: List<String> = emptyList(),
+)
+
+@Serializable
+data class KeybindingList(
+    val keybindings: Map<String, String> = emptyMap(),
+    val actions: List<KeybindingAction> = emptyList(),
+)

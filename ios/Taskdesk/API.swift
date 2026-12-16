@@ -1731,6 +1731,16 @@ struct API {
     func setFavorites(_ list: [ModelRows.Pick]) async throws {
         _ = try await send("/api/settings/favorites", method: "POST", body: ["favorites": list.map { ["provider": $0.provider, "model": $0.model] }], timeout: 15)
     }
+    /// Settings › Keybindings (GET/POST /api/keybindings): read, change one key, or reset all to defaults.
+    func keybindings() async throws -> KeybindingList {
+        try JSONDecoder().decode(KeybindingList.self, from: await send("/api/keybindings", timeout: 15))
+    }
+    func setKeybinding(id: String, keys: String?) async throws -> KeybindingList {
+        try JSONDecoder().decode(KeybindingList.self, from: await send("/api/keybindings", method: "POST", body: ["id": id, "keys": keys ?? NSNull()], timeout: 15))
+    }
+    func resetKeybindings() async throws -> KeybindingList {
+        try JSONDecoder().decode(KeybindingList.self, from: await send("/api/keybindings", method: "POST", body: ["reset": true], timeout: 15))
+    }
     /// Other providers (Google Antigravity, OpenAI Codex, OpenRouter, …) and their usage limits (read only).
     func providers() async throws -> [ProviderUsage] {
         struct Resp: Codable { var providers: [ProviderUsage] }

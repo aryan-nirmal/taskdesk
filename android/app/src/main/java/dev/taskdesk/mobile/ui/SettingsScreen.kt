@@ -189,7 +189,7 @@ fun SettingsScreen(
             "notifications" -> NotificationsPage(demo, offline, actions.api, close)
             "voice" -> VoicePage(me, serverState?.isServer ?: (me?.multiplayer == true), offline, actions, close)
             "app" -> AppPage(offline, demo, actions, close)
-            "keybindings" -> KeybindingsPage(close)
+            "keybindings" -> KeybindingsPage(actions.call, offline, demo, close)
             "accounts" -> AiModelsPage(me, accounts, providers, offline, usageRefreshing, actions, close, loaded = usageLoaded, inUse = inUse)
             "care" -> CarePage(
                 actions.loadCare, actions.setCare, offline, bugReports, actions.reportBug,
